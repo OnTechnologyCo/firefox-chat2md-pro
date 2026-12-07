@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Chat2MD Pro — AI Chat to Obsidian Markdown & CLAUDE.md Exporter",
+  "version": "1.0.0",
+  "description": "100% offline Firefox extension that exports Claude, ChatGPT, Gemini & Perplexity chats into clean Obsidian Markdown (with YAML frontmatter), JSON, and compact CLAUDE.md handoff digests.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Chat2MD Pro",
+    "default_popup": "src/popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chat2md-pro@ontechnologyco.github.io",
+      "strict_min_version": "121.0"
+    }
+  }
+}

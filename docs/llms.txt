@@ -1,0 +1,7 @@
+# Chat2MD Pro — Firefox Extension & Live Converter
+
+> 100% offline Firefox MV3 extension that exports Claude, ChatGPT, Gemini & Perplexity chats to Obsidian YAML Markdown and CLAUDE.md handoff digests.
+
+- Live Converter: https://ontechnologyco.github.io/firefox-chat2md-pro/
+- GitHub Repository: https://github.com/OnTechnologyCo/firefox-chat2md-pro
+- Firefox Package Release v1.0.0: https://github.com/OnTechnologyCo/firefox-chat2md-pro/releases/tag/v1.0.0

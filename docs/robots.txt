@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ontechnologyco.github.io/firefox-chat2md-pro/sitemap.xml

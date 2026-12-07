@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat2MD Pro — AI Chat to Obsidian Markdown &amp; CLAUDE.md Handoff Converter</title>
+  <meta name="description" content="100% offline Firefox extension and live browser converter that exports Claude, ChatGPT, Gemini &amp; Perplexity chats to Obsidian YAML Markdown and CLAUDE.md handoff digests." />
+  <link rel="canonical" href="https://ontechnologyco.github.io/firefox-chat2md-pro/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Chat2MD Pro",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Firefox 121+, Web",
+    "softwareVersion": "1.0.0",
+    "url": "https://ontechnologyco.github.io/firefox-chat2md-pro/",
+    "downloadUrl": "https://github.com/OnTechnologyCo/firefox-chat2md-pro/releases/tag/v1.0.0",
+    "offers": [
+      { "@type": "Offer", "name": "Free Core", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro Lifetime", "price": "15", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --panel:#131c31; --panel2:#0f172a; --border:#27354f; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:1080px; margin:0 auto; padding:20px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+    .brand { font-weight:800; font-size:19px; display:flex; align-items:center; gap:10px; }
+    .badge { padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(34,197,94,.14); color:#86efac; border:1px solid rgba(34,197,94,.35); }
+    .btn, button, input, select { font:inherit; padding:8px 13px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:13px; }
+    .btn, button { cursor:pointer; font-weight:600; }
+    .btn.primary, button.primary { background:linear-gradient(135deg,#0284c7,#7c3aed); border-color:transparent; color:#fff; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; align-items:center; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+    .card h2 { margin:0 0 10px; font-size:15px; }
+    textarea { width:100%; min-height:240px; border-radius:10px; border:1px solid var(--border); background:var(--panel2); color:var(--text); padding:12px; font-family:ui-monospace,Consolas,monospace; font-size:12px; resize:vertical; }
+    pre { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:12px; overflow:auto; max-height:320px; white-space:pre-wrap; margin:0; }
+    footer { padding:16px 0 28px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span>Chat2MD Pro</span>
+        <span class="badge">Firefox MV3 &middot; 100% Offline</span>
+      </div>
+      <div>
+        <a class="btn primary" href="https://github.com/OnTechnologyCo/firefox-chat2md-pro/releases/tag/v1.0.0">Download Firefox Package (.zip)</a>
+        <a class="btn" href="https://github.com/OnTechnologyCo/firefox-chat2md-pro">GitHub</a>
+      </div>
+    </header>
+
+    <div class="row">
+      <input id="titleInput" type="text" value="Refactor Auth Middleware in TypeScript" aria-label="Chat Title" style="min-width:260px;" />
+      <select id="platformUrl" aria-label="Source Platform">
+        <option value="https://claude.ai/chat/demo">Claude (claude.ai)</option>
+        <option value="https://chatgpt.com/c/demo">ChatGPT (chatgpt.com)</option>
+        <option value="https://gemini.google.com/app">Gemini (gemini.google.com)</option>
+        <option value="https://www.perplexity.ai/search/demo">Perplexity (perplexity.ai)</option>
+      </select>
+      <button id="modeMdBtn" class="primary">Obsidian Markdown (.md)</button>
+      <button id="modeDigestBtn">CLAUDE.md Handoff Digest</button>
+      <button id="downloadBtn">Download .md</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Paste Chat Transcript (Format: User: / Assistant:)</h2>
+        <textarea id="chatInput" aria-label="Chat transcript"></textarea>
+      </div>
+      <div class="card">
+        <h2 id="outHeading">Obsidian YAML Markdown Output</h2>
+        <pre id="outputPre"></pre>
+      </div>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 OnTechnologyCo &middot; Chat2MD Pro v1.0.0 for Firefox AMO</span>
+      <span><a href="./llms.txt">llms.txt</a> &middot; <a href="https://github.com/OnTechnologyCo/firefox-chat2md-pro">Source</a></span>
+    </footer>
+  </div>
+
+  <script src="./converter.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const titleInput = document.getElementById('titleInput');
+      const platformUrl = document.getElementById('platformUrl');
+      const chatInput = document.getElementById('chatInput');
+      const outputPre = document.getElementById('outputPre');
+      const outHeading = document.getElementById('outHeading');
+      let mode = 'md';
+
+      const SAMPLE = [
+        'User: How do I validate JWT signatures in Node without external dependencies?',
+        'Assistant: Use Node built-in crypto.createVerify with RS256 or crypto.createHmac for HS256:',
+        '```js',
+        'const sig = crypto.createHmac("sha256", secret).update(data).digest("base64url");',
+        '```',
+        'User: Add constant-time comparison to avoid timing attacks.',
+        'Assistant: Wrap the comparison in crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b)) after verifying equal buffer lengths.'
+      ].join('\n');
+
+      function parseTranscript(raw) {
+        const lines = String(raw || '').split('\n');
+        const msgs = [];
+        let cur = null;
+        lines.forEach(function (line) {
+          if (/^User:\s*/i.test(line)) {
+            if (cur) msgs.push(cur);
+            cur = { role: 'user', content: line.replace(/^User:\s*/i, '') };
+          } else if (/^Assistant:\s*/i.test(line)) {
+            if (cur) msgs.push(cur);
+            cur = { role: 'assistant', content: line.replace(/^Assistant:\s*/i, '') };
+          } else if (cur) {
+            cur.content += '\n' + line;
+          } else if (line.trim()) {
+            cur = { role: 'user', content: line };
+          }
+        });
+        if (cur) msgs.push(cur);
+        return msgs;
+      }
+
+      function render() {
+        const payload = {
+          title: titleInput.value,
+          url: platformUrl.value,
+          exportedAt: '2026-12-07T09:00:00Z',
+          messages: parseTranscript(chatInput.value)
+        };
+        if (mode === 'md') {
+          outHeading.textContent = 'Obsidian YAML Markdown Output';
+          outputPre.textContent = Chat2MdConverter.toObsidianMarkdown(payload);
+        } else {
+          outHeading.textContent = 'CLAUDE.md Session Handoff Digest';
+          outputPre.textContent = Chat2MdConverter.toClaudeHandoffDigest(payload);
+        }
+      }
+
+      document.getElementById('modeMdBtn').addEventListener('click', function () { mode = 'md'; render(); });
+      document.getElementById('modeDigestBtn').addEventListener('click', function () { mode = 'digest'; render(); });
+      document.getElementById('downloadBtn').addEventListener('click', function () {
+        const blob = new Blob([outputPre.textContent], { type: 'text/markdown;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = mode === 'md' ? 'obsidian-chat-export.md' : 'CLAUDE-handoff.md';
+        a.click();
+      });
+      titleInput.addEventListener('input', render);
+      platformUrl.addEventListener('change', render);
+      chatInput.addEventListener('input', render);
+
+      chatInput.value = SAMPLE;
+      render();
+    })();
+  </script>
+</body>
+</html>

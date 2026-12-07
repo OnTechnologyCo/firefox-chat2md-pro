@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Chat2MD Pro</title>
+  <style>
+    body { margin:0; padding:14px; width:340px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0f172a; color:#f8fafc; font-size:13px; }
+    h1 { font-size:15px; margin:0 0 10px; }
+    button { width:100%; margin-bottom:8px; padding:9px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#f8fafc; font-weight:600; cursor:pointer; }
+    button.primary { background:#0284c7; border-color:#0369a1; }
+    .status { font-size:12px; color:#94a3b8; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <h1>Chat2MD Pro (100% Offline)</h1>
+  <button id="exportMdBtn" class="primary">Download Obsidian Markdown (.md)</button>
+  <button id="copyDigestBtn">Copy CLAUDE.md Handoff Digest</button>
+  <button id="exportJsonBtn">Download Structured JSON (.json)</button>
+  <div id="status" class="status">Ready on active AI chat tab.</div>
+  <script src="./converter.js"></script>
+  <script src="./popup.js"></script>
+</body>
+</html>
